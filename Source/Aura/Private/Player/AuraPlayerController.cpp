@@ -205,8 +205,13 @@ void AAuraPlayerController::AbilityInputTagReleased(FGameplayTag InputTag)
 					Spline->AddSplinePoint(Pointloc,ESplineCoordinateSpace::World);
 					DrawDebugSphere(GetWorld(),Pointloc,50,8,FColor::Green,false,8);
 				}
-				CachedDestination=NavPath->PathPoints[NavPath->PathPoints.Num()-1];
-				bAutoRunning=true;
+				//玩家移动点击到墙会崩溃 所有加一个判断
+				if (NavPath->PathPoints.Num()>0)
+				{
+					CachedDestination=NavPath->PathPoints[NavPath->PathPoints.Num()-1];
+					bAutoRunning=true;
+				}
+				
 			}
 			
 		}
