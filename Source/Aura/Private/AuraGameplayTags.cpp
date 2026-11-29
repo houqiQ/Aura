@@ -122,6 +122,11 @@ void FAuraGameplayTags::InitializeNativeTags()
 	GameplayTags.DamageTypesToResistance.Add(GameplayTags.Damage_Lightning,GameplayTags.Attributes_Resistance_Lightning);
 	GameplayTags.DamageTypesToResistance.Add(GameplayTags.Damage_Arcane,GameplayTags.Attributes_Resistance_Arcane);
 	GameplayTags.DamageTypesToResistance.Add(GameplayTags.Damage_Physical,GameplayTags.Attributes_Resistance_Physical);
+
+	//攻击类型
+	GameplayTags.Abilities_Attack=
+		UGameplayTagsManager::Get().AddNativeGameplayTag
+	(FName("Abilities.Attack"),FString("攻击技能标签"));
 }
 
 FAuraGameplayTags FAuraGameplayTags::GameplayTags;

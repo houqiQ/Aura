@@ -26,12 +26,12 @@ public:
 	UFUNCTION(BlueprintPure,Category="AuraAbilitySystemLibrary|WidgetController")
 	static UAttributMenuWidgetController* GetAttributeMenuWidgetController(const UObject* WorldContextObject);
 	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|CharacterClassDefault")
-	//这个函数会基于角色类别和等级初始化默认属性
+	//这个函数会基于角色类别和等级初始化默认属性（初始化默认属性）
 	static void InitializeDefaultAttributes(const UObject* WorldContextObject,ECharacterClass CharacterClass,float Level,UAbilitySystemComponent*ASC);
 	
-	//初始化敌人的游戏能力
+	//初始化的游戏能力（赋予初始技能）
 	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|CharacterClassDefault")
-	static void GiveStartupAbilities(const UObject* WorldContextObject,UAbilitySystemComponent*ASC);
+	static void GiveStartupAbilities(const UObject* WorldContextObject,ECharacterClass CharacterClass,UAbilitySystemComponent*ASC);
 	
 	//返回数据资源
 	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|CharacterClassDefault")

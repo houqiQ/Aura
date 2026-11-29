@@ -57,11 +57,15 @@ public:
 	FGameplayTag Damage_Physical;//物理伤害
 	
 	
+	
+	
+	
 	//把这些伤害类型和对应的抗性添加到
 	TMap<FGameplayTag,FGameplayTag> DamageTypesToResistance;
 	
+	/*攻击类型*/
 	
-	
+	FGameplayTag Abilities_Attack;//攻击
 	
 	
 	

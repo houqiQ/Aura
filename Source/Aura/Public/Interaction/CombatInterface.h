@@ -22,7 +22,7 @@ class AURA_API ICombatInterface
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
-	
+	//获取等级
 	virtual int32 GetLevel();
 	
 	//返回插槽的位置  （用处1 返回武器上插槽位置 用于火球的生成位置）

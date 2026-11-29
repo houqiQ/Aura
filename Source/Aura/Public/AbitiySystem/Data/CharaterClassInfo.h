@@ -30,6 +30,9 @@ struct FCharacterClassDefaultInfo//职业的基础
 	GENERATED_BODY()
 	UPROPERTY(EditDefaultsOnly,Category="Class Defaults")
 	TSubclassOf<UGameplayEffect>PrimaryAttributes;//主属性
+	
+	UPROPERTY(EditDefaultsOnly,Category="Class Defaults")
+	TArray<TSubclassOf<UGameplayAbility>>StartupAbilities;//默认的能力
 };
 UCLASS()
 class AURA_API UCharaterClassInfo : public UDataAsset
@@ -44,6 +47,7 @@ public:
 	UPROPERTY(EditDefaultsOnly,Category="Charater Class Defaults")
 	TMap<ECharacterClass,FCharacterClassDefaultInfo>CharacterClassInformation;
 	
+	//返回角色默认信息的结构体
 	FCharacterClassDefaultInfo GetCharacterClassInformation(ECharacterClass CharacterClass);
 	
 	UPROPERTY(EditDefaultsOnly,Category="Charater Class Defaults")

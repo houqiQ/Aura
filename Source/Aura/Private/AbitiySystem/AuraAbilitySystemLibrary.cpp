@@ -4,6 +4,7 @@
 #include "AbitiySystem/AuraAbilitySystemLibrary.h"
 
 #include "AuraAbilityTypes.h"
+#include "Character/AuraCharacterBase.h"
 #include "Game/AuraGameModeBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Player/AuraPlayerState.h"
@@ -70,7 +71,7 @@ void UAuraAbilitySystemLibrary::InitializeDefaultAttributes(const UObject* World
 	
 }
 
-void UAuraAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* ASC)
+void UAuraAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, ECharacterClass CharacterClass,UAbilitySystemComponent* ASC)
 {
 	UCharaterClassInfo* CharaterClassInfo=GetCharaterClassInfo(WorldContextObject);
 	if (CharaterClassInfo==nullptr)return;
@@ -79,7 +80,19 @@ void UAuraAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContext
 		FGameplayAbilitySpec AbilitySpec=FGameplayAbilitySpec(AbilityClass,1);
 		ASC->GiveAbility(AbilitySpec);
 	}
-	
+	FCharacterClassDefaultInfo DefaultInfo=CharaterClassInfo->GetCharacterClassInformation(CharacterClass);
+	for (auto AbilityClass :DefaultInfo.StartupAbilities)
+	{
+		
+		ICombatInterface* CombatInterface=Cast<ICombatInterface>(ASC->GetAvatarActor());
+		if (CombatInterface)
+		{
+			FGameplayAbilitySpec AbilitySpec=FGameplayAbilitySpec(AbilityClass,CombatInterface->GetLevel());
+			ASC->GiveAbility(AbilitySpec);
+			
+		}
+		
+	}
 }
 
 UCharaterClassInfo* UAuraAbilitySystemLibrary::GetCharaterClassInfo(const UObject* WorldContextObject)
