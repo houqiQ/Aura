@@ -30,6 +30,12 @@ public:
 	//取消高亮
 	UFUNCTION(Blueprintable)
 	virtual void UnHighlightActor() override;
+	//设置战斗目标   又能被蓝图调用和重写
+	virtual void SetCombatTarget_Implementation(AActor* InCombatTarget) override;
+	//获取战斗目标   又能被蓝图调用和重写
+	virtual AActor* GetCombatTarget_Implementation() override;
+	
+	
 	/*  IEnemyInterface 重写的函数  */
 	
 	UPROPERTY(BlueprintReadOnly)
@@ -83,4 +89,8 @@ public:
 	TObjectPtr<AAuraAIController> AuraAIController;
 	
 	virtual void PossessedBy(AController* NewController) override;
+	
+	//战斗目标
+	UPROPERTY(BlueprintReadWrite,Category="Combat")
+	TObjectPtr<AActor>CombatTarget;
 };

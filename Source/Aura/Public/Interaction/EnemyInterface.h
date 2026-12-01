@@ -26,4 +26,13 @@ public:
 	virtual  void HighlightActor()=0;
 	//取消高亮
 	virtual  void UnHighlightActor()=0;
+	
+	//设置战斗目标   又能被蓝图调用和重写
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void SetCombatTarget(AActor* InCombatTarget);
+	
+	//获取战斗目标   又能被蓝图调用和重写
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	AActor* GetCombatTarget();
+	
 };

@@ -53,6 +53,18 @@ void AAuraEnemy::UnHighlightActor()
 	
 }
 
+void AAuraEnemy::SetCombatTarget_Implementation(AActor* InCombatTarget)
+{
+	CombatTarget=InCombatTarget;
+	
+}
+
+AActor*  AAuraEnemy::GetCombatTarget_Implementation()
+{
+	return CombatTarget;
+}
+
+
 void AAuraEnemy::BeginPlay()
 {
 	Super::BeginPlay();
