@@ -37,7 +37,7 @@ public:
 	FName WeaponTipSocketName;
 	
 	//重新接口函数 
-	virtual FVector GetCombatSocketLocation() override;
+	virtual FVector GetCombatSocketLocation_Implementation() override;
 	
 	
 	UPROPERTY(VisibleAnywhere)

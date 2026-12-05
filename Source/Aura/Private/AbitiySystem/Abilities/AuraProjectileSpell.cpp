@@ -27,7 +27,8 @@ void UAuraProjectileSpell::SpawnProjectile(const FVector &ProjectileTargetLocati
 	if (!bIsServer) return;
 	ICombatInterface* CombatInterface=Cast<ICombatInterface>(GetAvatarActorFromActorInfo());
 	if (!CombatInterface) return;
-	FVector ActorLocation=CombatInterface->GetCombatSocketLocation();
+	FVector ActorLocation=ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo());
+	
 	FTransform Transform;
 	Transform.SetLocation(ActorLocation);
 	// 投射物的旋转 
