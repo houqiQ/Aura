@@ -36,6 +36,15 @@ public:
 	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
 	UAnimMontage* GetHitReactMontage();
 	
+	//
 	virtual void Die()=0;
+	
+	//是否死亡
+	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
+	bool IsDead();
+	
+	//返回主人
+	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
+	AActor* GetAvActor();
 	
 };

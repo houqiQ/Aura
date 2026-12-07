@@ -55,6 +55,16 @@ FVector AAuraCharacterBase::GetCombatSocketLocation_Implementation()
 	
 }
 
+bool AAuraCharacterBase::IsDead_Implementation()
+{
+	return bDead;
+}
+
+AActor* AAuraCharacterBase::GetAvActor_Implementation()
+{
+	return this;
+}
+
 
 UAbilitySystemComponent* AAuraCharacterBase::GetAbilitySystemComponent() const 
 {

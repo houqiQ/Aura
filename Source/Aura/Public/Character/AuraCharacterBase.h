@@ -36,8 +36,7 @@ public:
 	UPROPERTY(EditAnywhere,Category="Combat")
 	FName WeaponTipSocketName;
 	
-	//重新接口函数 
-	virtual FVector GetCombatSocketLocation_Implementation() override;
+	
 	
 	
 	UPROPERTY(VisibleAnywhere)
@@ -79,11 +78,17 @@ public:
 	float BaseWalkSpeed;
 	
 	
-	/*战斗接口（上面也有）*/
+	/*战斗接口*/
 	
 	virtual UAnimMontage* GetHitReactMontage_Implementation() override;
 	//死亡
 	virtual void Die() override;
+	
+	virtual FVector GetCombatSocketLocation_Implementation() override;
+	//是否死亡
+	virtual bool IsDead_Implementation() override;
+	//返回主人
+	virtual AActor* GetAvActor_Implementation() override;
 	/*战斗接口结束*/
 	UPROPERTY(EditAnywhere,Category="Combat")
 	TObjectPtr<UAnimMontage> HitReactMontage;
@@ -106,4 +111,6 @@ public:
 	TObjectPtr<UMaterialInterface> WeaponDissolveMaterialInstance;
 	//死亡后的溶解效果结束
 	
+	//是否死亡
+	bool bDead = false;
 };

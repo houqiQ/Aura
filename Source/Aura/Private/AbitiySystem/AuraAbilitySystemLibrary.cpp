@@ -5,6 +5,7 @@
 
 #include "AuraAbilityTypes.h"
 #include "Character/AuraCharacterBase.h"
+#include "Engine/OverlapResult.h"
 #include "Game/AuraGameModeBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Player/AuraPlayerState.h"
@@ -142,4 +143,42 @@ void UAuraAbilitySystemLibrary::SetIsCriticalHit(FGameplayEffectContextHandle& E
 	{
 		AuraGameplayEffectContext->SetIsCriticalHit(bInIsCriticalHit);
 	}
+}
+
+void UAuraAbilitySystemLibrary::GetLivePlayersWithRadius(const UObject *WordContestObject, TArray<AActor*>&OutOverlappingActors,const TArray<AActor*>&ActorsToIgnore,const float Radius,const FVector&SphereOrigin)
+{
+	FCollisionQueryParams SphereParams;
+	//添加忽略的对象
+	SphereParams.AddIgnoredActors(ActorsToIgnore);
+	
+	if (UWorld* World = GEngine->GetWorldFromContextObject(WordContestObject, EGetWorldErrorMode::LogAndReturnNull))
+	{
+		TArray<FOverlapResult> Overlaps;
+		World->OverlapMultiByObjectType
+		(Overlaps, SphereOrigin, FQuat::Identity, 
+			FCollisionObjectQueryParams
+			(FCollisionObjectQueryParams::InitType::AllDynamicObjects), 
+			FCollisionShape::MakeSphere(Radius), SphereParams);
+		
+		for (FOverlapResult& Overlap : Overlaps)
+		{
+			//这个actor是否实现了该接口
+			bool ImplementsCombatInferface=Overlap.GetActor()->Implements<UCombatInterface>();
+		
+			if (ImplementsCombatInferface)
+			{
+				//没有明白为啥这么写  Execute_IsDead(Overlap.GetActor())  
+				bool IsAlive=!ICombatInterface::Execute_IsDead(Overlap.GetActor());
+				if (IsAlive)
+				{
+					//这个是防止重复添加
+					OutOverlappingActors.AddUnique(Overlap.GetActor());
+				}
+				
+			}
+			
+		}
+		
+	}
+	
 }

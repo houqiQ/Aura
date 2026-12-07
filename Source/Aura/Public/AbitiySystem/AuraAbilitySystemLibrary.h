@@ -52,7 +52,8 @@ public:
 	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|GameplayEffect")
 	static void SetIsCriticalHit(UPARAM(ref)FGameplayEffectContextHandle& EffectContextHandle,bool bInIsCriticalHit);
 	
-	
-	
+	//在指定范围内找到所有角色或者玩家的功能  （会调用Overlapping Actors 的函数 这个做可以忽略某些演员，ActorsToIgnore 忽略演员的数组           Radius 半径                   SphereOrigin 圆心） 
+	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|GameplayEffect")
+	static void GetLivePlayersWithRadius(const UObject *WordContestObject, TArray<AActor*>&OutOverlappingActors,const TArray<AActor*>&ActorsToIgnore,const float Radius,const FVector&SphereOrigin);
 	
 };
