@@ -24,4 +24,7 @@ public:
 	//伤害类型和对应的可随等级或曲线表缩放的浮点数值
 	UPROPERTY(EditDefaultsOnly,Category="Damage")
 	TMap<FGameplayTag,FScalableFloat>DamageTypes;
+	//对目标 Actor 造成伤害
+	UFUNCTION(blueprintCallable)
+	void CauseDamage(AActor* TargetActor);
 };

@@ -240,7 +240,18 @@ void UAuraAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffectMo
 			//自己打自己的情况 不显示
 			if (Props.SourceCharacter!=Props.TargetCharacter)
 			{
+				//这个是玩家打敌人
 				AAuraPlayerController * PlayerController=Cast<AAuraPlayerController>(Props.SourceController);
+				if (IsValid(PlayerController))
+				{
+					//获取 是否暴击或者格挡
+					bool bBlocked=UAuraAbilitySystemLibrary::IsBlockedHit(Props.EffectContextHandle);
+					bool bCritical=UAuraAbilitySystemLibrary::IsCriticalHit(Props.EffectContextHandle);
+					
+					PlayerController->ShowDamageNumber(LocalIncomingDamage,Props.TargetCharacter,bBlocked,bCritical);
+				}
+				//这个是敌人打玩家
+				PlayerController=Cast<AAuraPlayerController>(Props.TargetController);
 				if (IsValid(PlayerController))
 				{
 					//获取 是否暴击或者格挡
