@@ -146,6 +146,9 @@ void AAuraEnemy::HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCou
 	bHitReacting=NewCount>0;
 	GetCharacterMovement()->MaxWalkSpeed=bHitReacting?0:BaseWalkSpeed;
 	
+	
+	//服务器和客户端都会调用 但AI控制器在客户端并不有效
+	if (AuraAIController)
 	AuraAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"),bHitReacting);
 }
 
