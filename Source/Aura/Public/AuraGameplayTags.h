@@ -68,6 +68,12 @@ public:
 	FGameplayTag Abilities_Attack;//攻击
 	
 	
+	//这些标签用于插槽并于攻击蒙太奇直接相关
+	FGameplayTag Montage_Attack_Weapon;//武器攻击
+	FGameplayTag Montage_Attack_RightHand;//右手攻击
+	FGameplayTag Montage_Attack_LeftHand;//左手攻击
+	
+	
 	
 private:
 	static  FAuraGameplayTags GameplayTags;

@@ -127,6 +127,20 @@ void FAuraGameplayTags::InitializeNativeTags()
 	GameplayTags.Abilities_Attack=
 		UGameplayTagsManager::Get().AddNativeGameplayTag
 	(FName("Abilities.Attack"),FString("攻击技能标签"));
+	
+	//这些标签用于插槽并于攻击蒙太奇直接相关
+	GameplayTags.Montage_Attack_Weapon=
+		UGameplayTagsManager::Get().AddNativeGameplayTag
+	(FName("Montage.Attack.Weapon"),FString("武器攻击"));
+	
+	GameplayTags.Montage_Attack_RightHand=
+		UGameplayTagsManager::Get().AddNativeGameplayTag
+	(FName("Montage.Attack.RightHand"),FString("右手攻击"));
+	
+	GameplayTags.Montage_Attack_LeftHand=
+	UGameplayTagsManager::Get().AddNativeGameplayTag
+(FName("Montage.Attack.LeftHand"),FString("左手攻击"));
+	
 }
 
 FAuraGameplayTags FAuraGameplayTags::GameplayTags;
