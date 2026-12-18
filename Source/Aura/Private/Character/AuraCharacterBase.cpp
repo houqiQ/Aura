@@ -65,6 +65,11 @@ AActor* AAuraCharacterBase::GetAvActor_Implementation()
 	return this;
 }
 
+TArray<FTaggedMontage> AAuraCharacterBase::GetTaggedMontages_Implementation()
+{
+	return AttachedMontages;
+}
+
 
 UAbilitySystemComponent* AAuraCharacterBase::GetAbilitySystemComponent() const 
 {

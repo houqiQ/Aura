@@ -18,7 +18,11 @@ class AURA_API AAuraCharacterBase : public ACharacter ,public IAbilitySystemInte
 public:
 	// Sets default values for this character's properties
 	AAuraCharacterBase();
-
+	
+	//攻击的蒙太奇数组
+	UPROPERTY(EditAnywhere,Category="Combat")
+	TArray<FTaggedMontage> AttachedMontages;
+	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -89,7 +93,13 @@ public:
 	virtual bool IsDead_Implementation() override;
 	//返回主人
 	virtual AActor* GetAvActor_Implementation() override;
+	
+	virtual TArray<FTaggedMontage> GetTaggedMontages_Implementation() override;
+	
+	
 	/*战斗接口结束*/
+	
+	
 	UPROPERTY(EditAnywhere,Category="Combat")
 	TObjectPtr<UAnimMontage> HitReactMontage;
 	//死亡(组播)

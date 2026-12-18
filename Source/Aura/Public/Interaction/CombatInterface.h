@@ -3,8 +3,23 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "UObject/Interface.h"
 #include "CombatInterface.generated.h"
+//蒙太奇和游戏玩法标签关联起来f
+USTRUCT(BlueprintType)
+struct FTaggedMontage
+{
+	GENERATED_BODY()
+	
+	//蒙太奇
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UAnimMontage* Montage=nullptr;
+	
+	//蒙太奇游戏玩法标签关
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FGameplayTag MontageTag;
+};
 
 // This class does not need to be modified.
 UINTERFACE(MinimalAPI,BlueprintType)
@@ -46,5 +61,8 @@ public:
 	//返回主人
 	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
 	AActor* GetAvActor();
+	
+	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
+	TArray<FTaggedMontage> GetTaggedMontages();
 	
 };
