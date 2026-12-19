@@ -27,7 +27,8 @@ void UAuraProjectileSpell::SpawnProjectile(const FVector &ProjectileTargetLocati
 	if (!bIsServer) return;
 	ICombatInterface* CombatInterface=Cast<ICombatInterface>(GetAvatarActorFromActorInfo());
 	if (!CombatInterface) return;
-	FVector ActorLocation=ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo());
+	FVector ActorLocation=ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo()
+		,FAuraGameplayTags::Get().Montage_Attack_Weapon);
 	
 	FTransform Transform;
 	Transform.SetLocation(ActorLocation);

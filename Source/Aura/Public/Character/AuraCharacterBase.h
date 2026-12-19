@@ -36,10 +36,17 @@ public:
 	
 	UPROPERTY(EditAnywhere,Category="Combat")
 	TObjectPtr<USkeletalMeshComponent> Weapon;
-	//武器上插槽的名称 用于区分 （这个插槽是用于释放魔法）
+	//武器上插槽的名称 用于区分 （这个插槽是用于攻击）
 	UPROPERTY(EditAnywhere,Category="Combat")
 	FName WeaponTipSocketName;
 	
+	//左手插槽的名称 用于区分 （这个插槽是用于攻击）
+	UPROPERTY(EditAnywhere,Category="Combat")
+	FName LeftHandSocketName;
+	
+	//右手插槽的名称 用于区分 （这个插槽是用于攻击）
+	UPROPERTY(EditAnywhere,Category="Combat")
+	FName RightHandSocketName;
 	
 	
 	
@@ -88,7 +95,7 @@ public:
 	//死亡
 	virtual void Die() override;
 	
-	virtual FVector GetCombatSocketLocation_Implementation() override;
+	virtual FVector GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag) override;
 	//是否死亡
 	virtual bool IsDead_Implementation() override;
 	//返回主人

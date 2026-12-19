@@ -40,9 +40,9 @@ public:
 	//获取等级
 	virtual int32 GetLevel();
 	
-	//返回插槽的位置  （用处1 返回武器上插槽位置 用于火球的生成位置）
+	//返回插槽的位置  （用处1 返回武器上插槽位置 用于火球的生成位置）（现在出现了没有武器的情况所有添加了参数标签）
 	UFUNCTION(BlueprintNativeEvent,BlueprintCallable)
-	FVector GetCombatSocketLocation();
+	FVector GetCombatSocketLocation(const FGameplayTag& MontageTag);
 	
 	UFUNCTION(BlueprintImplementableEvent,BlueprintCallable)
 	void UpdateFacingTarget(const FVector& Target);
