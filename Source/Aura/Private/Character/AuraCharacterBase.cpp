@@ -61,13 +61,13 @@ FVector AAuraCharacterBase::GetCombatSocketLocation_Implementation(const FGamepl
 	}
 	
 	//精确匹配标签 (左手)
-	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_LeftHand))
+	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_LeftHand)&& GetMesh()->DoesSocketExist(LeftHandSocketName))
 	{
 		return GetMesh()->GetSocketLocation(LeftHandSocketName);
 	}
 	
 	//精确匹配标签（右手）
-	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_RightHand))
+	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_RightHand)&& GetMesh()->DoesSocketExist(RightHandSocketName))
 	{
 		return GetMesh()->GetSocketLocation(RightHandSocketName);
 	}
