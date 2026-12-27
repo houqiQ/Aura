@@ -56,4 +56,8 @@ public:
 	UFUNCTION(BlueprintCallable,Category="AuraAbilitySystemLibrary|GameplayEffect")
 	static void GetLivePlayersWithRadius(const UObject *WordContestObject, TArray<AActor*>&OutOverlappingActors,const TArray<AActor*>&ActorsToIgnore,const float Radius,const FVector&SphereOrigin);
 	
+	//这两个角色是否 不是朋友
+	UFUNCTION(BlueprintPure,Category="AuraAbilitySystemLibrary|GameplayEffect")
+	static bool IsNotFriend(AActor* FirstActor,AActor* SecondActor);
+	
 };

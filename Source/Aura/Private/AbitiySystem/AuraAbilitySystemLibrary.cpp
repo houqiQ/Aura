@@ -182,3 +182,24 @@ void UAuraAbilitySystemLibrary::GetLivePlayersWithRadius(const UObject *WordCont
 	}
 	
 }
+
+bool UAuraAbilitySystemLibrary::IsNotFriend(AActor* FirstActor, AActor* SecondActor)
+{
+	bool FirstIsPlayer=FirstActor->ActorHasTag(FName("Player"));
+	
+	bool SecondIsPlayer=SecondActor->ActorHasTag(FName("Player"));
+	
+	bool FirstIsEnemy=FirstActor->ActorHasTag(FName("Enemy"));
+	
+	bool SecondIsEnemy=SecondActor->ActorHasTag(FName("Enemy"));
+	
+	//是否都是玩家
+	bool BothArePlayers=FirstIsPlayer && SecondIsPlayer;
+	//是否都是敌人
+	bool BothAreEnemy=FirstIsEnemy && SecondIsEnemy;
+	
+	//是否是朋友
+	bool Friends=BothArePlayers || BothAreEnemy;
+	
+	return !Friends;
+}
